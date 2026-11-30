@@ -1,38 +1,25 @@
-# device-manager
+# Geräteverwaltung – SWP Vue-Projekt
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue-3-App zur Verwaltung von Schulgeräten mit Master-Detail-Ansicht und CRUD über eine REST-API (json-server).
 
-## Recommended IDE Setup
+## Starten
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Voraussetzung: Node.js ^22.18 oder ≥ 24.12
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
+npm run server   # Terminal 1: REST-API auf http://localhost:3000/devices
+npm run dev      # Terminal 2: App auf http://localhost:5173
 ```
 
-### Compile and Hot-Reload for Development
+## Funktionen
 
-```sh
-npm run dev
-```
+- Geräteliste mit Suche, Statusfilter und Statistik
+- Detailansicht des gewählten Geräts
+- Gerät anlegen und bearbeiten (Formular mit Validierung)
+- Status direkt ändern (PATCH) und Gerät löschen
 
-### Compile and Minify for Production
+## Technik
 
-```sh
-npm run build
-```
+Vue 3 (Composition API, `<script setup>`), Vite, Vue Router, json-server.
+Dokumentation des Entwicklungsverlaufs: `DOKU.md`

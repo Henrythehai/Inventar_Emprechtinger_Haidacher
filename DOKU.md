@@ -60,3 +60,44 @@
 - Neue Komponente DeviceStats (props: devices; computed countsByStatus), ein-/ausblendbar mit v-show.
 - watch auf filteredDevices: Auswahl wird aufgehoben, wenn das Gerät ausgefiltert wird.
 - Konzepte: v-show vs. v-if, computed mit Props, watch.
+
+### W7A – 404 und README
+- NotFoundView + Catch-all-Route `/:pathMatch(.*)*`.
+- README mit Projektbeschreibung und Startanleitung.
+- Konzepte: Catch-all-Route, Reihenfolge der Routen.
+
+### W7B – Endkontrolle
+- Gesamttest aller Funktionen, Produktions-Build (`npm run build`) erfolgreich.
+- Maturastoff-Übersicht ergänzt.
+
+## Maturastoff-Übersicht
+
+Wo welcher Maturastoff im Projekt steht (Dateien unter `src/`).
+
+| Maturastoff | Datei / Stelle | Schritt |
+|---|---|---|
+| Komponenten | `DeviceList.vue`, `DeviceDetail.vue`, `DeviceStats.vue` | W2B, W6B |
+| Props | `defineProps` in DeviceList, DeviceDetail, DeviceStats | W2B, W6B |
+| Emits | `defineEmits` + `emit('select')`, `emit('delete')`, `emit('change-status')` | W2B, W5B, W6A |
+| v-for + :key | Liste, Select-Optionen, Status-Buttons, Statistik | W2A, W3B, W4A, W6A |
+| v-if / v-else-if / v-else | Detail vs. leer, Laden/Fehler, Fehlermeldungen | W2A, W3A, W4B |
+| v-show | Statistik ein/aus | W6B |
+| v-model (.trim) | Suche, Filter, Formularfelder | W3B, W4A |
+| v-bind (`:`) | `:class` aktiv/Badge, `:disabled`, `:to`, Props | W2A, W4A, W5A, W6A |
+| v-on (`@`) | `@click`, `@submit.prevent`, `@select`, `@delete` | W2A, W4A |
+| ref | fast alle Zustände | ab W2A |
+| reactive | `form` in DeviceFormView | W4A |
+| computed | `isEdit`, `filteredDevices`, `errors`, `isValid`, `countsByStatus` | W1B, W3B, W4B, W6B |
+| watch | `route.params.id` im Formular, `filteredDevices` in der Liste | W5A, W6B |
+| onMounted | `fetchDevices()` | W3A |
+| fetch GET | `fetchDevices`, `loadDevice` | W3A, W5A |
+| fetch POST | `saveDevice` (neu) | W4A |
+| fetch PUT | `saveDevice` (bearbeiten) | W5A |
+| fetch PATCH | `changeStatus` | W6A |
+| fetch DELETE | `deleteDevice` | W5B |
+| async/await, try/catch/finally, response.ok | alle fetch-Funktionen | ab W3A |
+| Vue Router, RouterLink, RouterView | `router/index.js`, `App.vue` | W1B |
+| Routenparameter, useRoute, useRouter | `/devices/:id/edit`, `route.params.id`, `router.push('/')` | W1B, W4A, W5A |
+| Catch-all-Route (404) | `/:pathMatch(.*)*` | W7A |
+| Formular-Validierung | `errors`, `isValid`, `submitted` | W4B |
+| Lade- und Fehlerzustände | `isLoading`, `isSaving`, `errorMessage`, `actionError` | W3A, W4A, W5B |
