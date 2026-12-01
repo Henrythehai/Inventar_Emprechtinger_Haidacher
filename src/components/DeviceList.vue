@@ -6,8 +6,12 @@
       :class="{ active: device.id === selectedId }"
       @click="emit('select', device)"
     >
-      <strong>{{ device.name }}</strong>
-      <span>{{ device.category }} · {{ device.location }}</span>
+      <div>
+        <strong>{{ device.name }}</strong>
+        <span>{{ device.category }}, {{ device.location }}</span>
+      </div>
+      <!-- farbiger Punkt je nach Status -->
+      <span :class="['dot', `dot-${device.status}`]" :title="device.status"></span>
     </li>
   </ul>
 </template>
@@ -32,23 +36,51 @@ const emit = defineEmits(['select'])
 
 .device-list li {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 12px;
-  border-bottom: 1px solid #eee;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
   cursor: pointer;
 }
 
 .device-list li:hover {
-  background-color: #f5f5f5;
+  background-color: var(--hover);
 }
 
+/* das ausgewählte Gerät */
 .device-list li.active {
-  background-color: #e3f2fd;
-  border-left: 4px solid #1976d2;
+  background-color: var(--accent-light);
+  border-color: #b5d2d8;
+}
+
+.device-list strong {
+  display: block;
+  font-weight: 600;
 }
 
 .device-list span {
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot-aktiv {
+  background-color: var(--ok);
+}
+
+.dot-defekt {
+  background-color: var(--bad);
+}
+
+.dot-ausgemustert {
+  background-color: var(--off);
 }
 </style>

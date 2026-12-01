@@ -1,5 +1,5 @@
 <template>
-  <section class="device-form">
+  <section class="panel device-form">
     <h2 v-if="isEdit">Gerät bearbeiten (ID {{ route.params.id }})</h2>
     <h2 v-else>Neues Gerät</h2>
 
@@ -55,8 +55,8 @@
 
       <div class="actions">
         <!-- während dem Speichern gesperrt, damit man nicht doppelt klickt -->
-        <button type="submit" :disabled="isSaving">Speichern</button>
-        <RouterLink to="/">Abbrechen</RouterLink>
+        <button type="submit" class="btn btn-primary" :disabled="isSaving">Speichern</button>
+        <RouterLink to="/" class="btn btn-secondary">Abbrechen</RouterLink>
       </div>
     </form>
   </section>
@@ -208,34 +208,39 @@ watch(
 
 <style scoped>
 .device-form {
-  max-width: 400px;
+  max-width: 520px;
+  padding: 28px 32px;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
+/* Beschriftung über dem Feld */
 label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.status {
-  color: #999;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .error {
   margin: 0;
-  color: #d32f2f;
-  font-size: 0.85rem;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
 }
 </style>

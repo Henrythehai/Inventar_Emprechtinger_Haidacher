@@ -1,9 +1,13 @@
 <template>
   <div class="device-stats">
-    <p><strong>Gesamt:</strong> {{ devices.length }}</p>
-    <p v-for="item in countsByStatus" :key="item.status">
-      {{ item.status }}: {{ item.count }}
-    </p>
+    <div>
+      <strong>{{ devices.length }}</strong>
+      <span>Gesamt</span>
+    </div>
+    <div v-for="item in countsByStatus" :key="item.status">
+      <strong>{{ item.count }}</strong>
+      <span>{{ item.status }}</span>
+    </div>
   </div>
 </template>
 
@@ -26,16 +30,27 @@ const countsByStatus = computed(() =>
 </script>
 
 <style scoped>
+/* vier Kästchen nebeneinander */
 .device-stats {
-  display: flex;
-  gap: 16px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.device-stats p {
-  margin: 0;
+.device-stats div {
+  padding: 8px 10px;
+  background-color: var(--hover);
+  border-radius: var(--radius-small);
+}
+
+.device-stats strong {
+  display: block;
+  font-size: 20px;
+}
+
+.device-stats span {
+  font-size: 12px;
+  color: var(--muted);
 }
 </style>

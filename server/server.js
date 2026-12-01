@@ -1,5 +1,3 @@
-// Backend: REST-API mit Express und SQLite
-// starten mit: npm run server  ->  http://localhost:3000/devices
 import express from 'express'
 import { DatabaseSync } from 'node:sqlite'
 

@@ -1,18 +1,21 @@
 <template>
   <div class="master-detail">
     <!-- MASTER: Liste mit allen Geräten -->
-    <section class="master">
-      <h2>Geräte</h2>
+    <section class="panel master">
+      <div class="master-head">
+        <h2>Geräte</h2>
+        <span class="count">{{ filteredDevices.length }} von {{ devices.length }}</span>
+      </div>
 
       <!-- v-show versteckt nur mit CSS, das Element bleibt im DOM -->
-      <button type="button" @click="showStats = !showStats">
+      <button type="button" class="stats-toggle" @click="showStats = !showStats">
         {{ showStats ? 'Statistik ausblenden' : 'Statistik anzeigen' }}
       </button>
       <DeviceStats v-show="showStats" :devices="devices" />
 
       <!-- Suche und Filter: v-model verbindet die Felder mit den refs -->
       <div class="toolbar">
-        <input v-model="search" type="search" placeholder="Suche nach Name..." />
+        <input v-model="search" type="search" placeholder="Suche nach Name" />
         <select v-model="statusFilter">
           <option value="">Alle Status</option>
           <option v-for="status in STATUSES" :key="status" :value="status">
@@ -34,7 +37,7 @@
     </section>
 
     <!-- DETAIL: das ausgewählte Gerät -->
-    <section class="detail">
+    <section class="panel detail">
       <p v-if="actionError" class="status error">{{ actionError }}</p>
       <DeviceDetail
         v-if="selectedDevice"
@@ -173,37 +176,64 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* links die Liste (feste Breite), rechts die Details (Rest) */
 .master-detail {
-  display: flex;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 28px;
+  align-items: start;
 }
 
 .master {
-  width: 35%;
+  padding: 20px;
 }
 
-.detail {
-  flex: 1;
-  padding-left: 24px;
-  border-left: 1px solid #e0e0e0;
+.master-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.master-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats-toggle {
+  font: inherit;
+  font-size: 13px;
+  padding: 0;
+  margin: 8px 0 10px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
 }
 
 .toolbar {
   display: flex;
   gap: 8px;
-  margin: 12px 0;
+  margin-bottom: 12px;
 }
 
 .toolbar input {
   flex: 1;
+  min-width: 0;
 }
 
-.empty,
-.status {
-  color: #999;
+.detail {
+  padding: 28px 32px;
 }
 
-.error {
-  color: #d32f2f;
+/* Handy: Liste und Details untereinander */
+@media (max-width: 760px) {
+  .master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>
