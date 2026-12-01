@@ -1,16 +1,16 @@
 <template>
   <div class="master-detail">
-    <!-- MASTER: list of all devices -->
+    <!-- MASTER: Liste mit allen Geräten -->
     <section class="master">
       <h2>Geräte</h2>
 
-      <!-- v-show only hides the element with CSS, it stays in the DOM -->
+      <!-- v-show versteckt nur mit CSS, das Element bleibt im DOM -->
       <button type="button" @click="showStats = !showStats">
         {{ showStats ? 'Statistik ausblenden' : 'Statistik anzeigen' }}
       </button>
       <DeviceStats v-show="showStats" :devices="devices" />
 
-      <!-- search and filter: v-model binds the inputs to refs -->
+      <!-- Suche und Filter: v-model verbindet die Felder mit den refs -->
       <div class="toolbar">
         <input v-model="search" type="search" placeholder="Suche nach Name..." />
         <select v-model="statusFilter">
@@ -21,7 +21,7 @@
         </select>
       </div>
 
-      <!-- loading and error states for the API request -->
+      <!-- Laden, Fehler oder Liste anzeigen -->
       <p v-if="isLoading" class="status">Daten werden geladen...</p>
       <p v-else-if="errorMessage" class="status error">{{ errorMessage }}</p>
       <p v-else-if="filteredDevices.length === 0" class="status">Keine Geräte gefunden.</p>
@@ -33,7 +33,7 @@
       />
     </section>
 
-    <!-- DETAIL: the selected device -->
+    <!-- DETAIL: das ausgewählte Gerät -->
     <section class="detail">
       <p v-if="actionError" class="status error">{{ actionError }}</p>
       <DeviceDetail
@@ -55,17 +55,17 @@ import DeviceList from '@/components/DeviceList.vue'
 import DeviceDetail from '@/components/DeviceDetail.vue'
 import DeviceStats from '@/components/DeviceStats.vue'
 
-// reactive state
+// reaktive Variablen
 const devices = ref([])
 const selectedDevice = ref(null)
 const isLoading = ref(true)
 const errorMessage = ref('')
 const search = ref('')
 const statusFilter = ref('')
-const actionError = ref('') // error for delete and status change
+const actionError = ref('') // Fehler beim Löschen oder Status ändern
 const showStats = ref(false)
 
-// computed: recalculated automatically when devices, search or statusFilter change
+// computed: wird automatisch neu berechnet, wenn sich devices, search oder statusFilter ändern
 const filteredDevices = computed(() => {
   const term = search.value.trim().toLowerCase()
 
@@ -76,15 +76,15 @@ const filteredDevices = computed(() => {
   })
 })
 
-// watch: when the filtered list changes and the selected device is no longer
-// in it (filtered out), clear the selection
+// watch: wenn das ausgewählte Gerät nicht mehr in der gefilterten Liste ist,
+// wird die Auswahl gelöscht
 watch(filteredDevices, (newList) => {
   if (selectedDevice.value && !newList.some((d) => d.id === selectedDevice.value.id)) {
     selectedDevice.value = null
   }
 })
 
-// GET all devices from the server
+// GET: alle Geräte vom Server laden
 const fetchDevices = async () => {
   try {
     isLoading.value = true
@@ -92,25 +92,25 @@ const fetchDevices = async () => {
 
     const response = await fetch(API_URL)
 
-    // response.ok is true for status 200-299
+    // response.ok ist nur bei Status 200-299 true
     if (!response.ok) {
       throw new Error(`Server-Fehler: ${response.status}`)
     }
 
-    // parse JSON and store it in the reactive array
+    // JSON umwandeln und ins Array speichern
     devices.value = await response.json()
   } catch (error) {
     console.error('Fehler beim Laden:', error)
     errorMessage.value = 'Die Geräte konnten nicht geladen werden. Läuft der json-server?'
   } finally {
-    // runs on success AND on error
+    // läuft immer, egal ob Erfolg oder Fehler
     isLoading.value = false
   }
 }
 
-// DELETE: called when DeviceDetail emits "delete"
+// DELETE: wird aufgerufen, wenn DeviceDetail "delete" schickt
 const deleteDevice = async (device) => {
-  // confirm() shows a yes/no dialog in the browser
+  // confirm() fragt im Browser nach (OK / Abbrechen)
   if (!confirm(`Gerät "${device.name}" wirklich löschen?`)) {
     return
   }
@@ -124,7 +124,7 @@ const deleteDevice = async (device) => {
       throw new Error(`Server-Fehler: ${response.status}`)
     }
 
-    // remove the device from the local array (no need to reload everything)
+    // Gerät aus dem Array entfernen (nicht alles neu laden)
     devices.value = devices.value.filter((d) => d.id !== device.id)
     selectedDevice.value = null
   } catch (error) {
@@ -133,7 +133,7 @@ const deleteDevice = async (device) => {
   }
 }
 
-// PATCH: only change the status of one device
+// PATCH: nur den Status von einem Gerät ändern
 const changeStatus = async (device, status) => {
   try {
     actionError.value = ''
@@ -148,10 +148,10 @@ const changeStatus = async (device, status) => {
       throw new Error(`Server-Fehler: ${response.status}`)
     }
 
-    // the server returns the updated device
+    // der Server schickt das geänderte Gerät zurück
     const updatedDevice = await response.json()
 
-    // replace the old device in the array -> list and detail update automatically
+    // altes Gerät im Array ersetzen -> Liste und Details passen sich automatisch an
     const index = devices.value.findIndex((d) => d.id === updatedDevice.id)
     devices.value[index] = updatedDevice
     selectedDevice.value = updatedDevice
@@ -161,12 +161,12 @@ const changeStatus = async (device, status) => {
   }
 }
 
-// called when DeviceList emits "select"
+// wird aufgerufen, wenn DeviceList "select" schickt
 const selectDevice = (device) => {
   selectedDevice.value = device
 }
 
-// lifecycle hook: load data as soon as the component is mounted
+// Lifecycle-Hook: Daten laden, sobald die Seite angezeigt wird
 onMounted(() => {
   fetchDevices()
 })

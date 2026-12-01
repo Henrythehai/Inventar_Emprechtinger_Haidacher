@@ -8,13 +8,13 @@
   </header>
 
   <main>
-    <!-- the component of the current route is rendered here -->
+    <!-- hier wird die Seite von der aktuellen Route angezeigt -->
     <RouterView />
   </main>
 </template>
 
 <style>
-/* global styles (no "scoped"), valid for the whole app */
+/* ohne scoped: gilt für die ganze App */
 body {
   margin: 0;
   font-family: sans-serif;
@@ -33,7 +33,7 @@ body {
   margin-left: 16px;
 }
 
-/* RouterLink gets this class automatically when its route is active */
+/* diese Klasse bekommt der RouterLink automatisch, wenn man auf seiner Seite ist */
 .app-header nav a.router-link-exact-active {
   font-weight: bold;
 }

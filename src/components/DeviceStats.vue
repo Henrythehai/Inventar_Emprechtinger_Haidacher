@@ -11,12 +11,12 @@
 import { computed } from 'vue'
 import { STATUSES } from '@/constants.js'
 
-// props are needed in the script here, so we store them in a variable
+// props in einer Variable speichern, weil wir sie im Script brauchen
 const props = defineProps({
   devices: { type: Array, required: true },
 })
 
-// one entry per status, e.g. { status: 'aktiv', count: 4 }
+// für jeden Status ein Eintrag, z. B. { status: 'aktiv', count: 4 }
 const countsByStatus = computed(() =>
   STATUSES.map((status) => ({
     status: status,

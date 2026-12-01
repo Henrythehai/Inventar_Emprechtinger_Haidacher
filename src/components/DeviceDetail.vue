@@ -6,7 +6,7 @@
     <p><strong>Seriennummer:</strong> {{ device.serialNumber }}</p>
     <p>
       <strong>Status:</strong>
-      <!-- :class with an array: fixed class + class built from the status -->
+      <!-- immer die Klasse badge, dazu eine Klasse je nach Status (z. B. badge-defekt) -->
       <span :class="['badge', `badge-${device.status}`]">{{ device.status }}</span>
     </p>
     <p><strong>Kaufdatum:</strong> {{ device.purchaseDate }}</p>
@@ -25,9 +25,9 @@
     </div>
 
     <div class="actions">
-      <!-- :to with a template string builds the URL, e.g. /devices/3/edit -->
+      <!-- baut die URL zum Bearbeiten, z. B. /devices/3/edit -->
       <RouterLink :to="`/devices/${device.id}/edit`">Bearbeiten</RouterLink>
-      <!-- the child does not delete itself, it tells the parent via emit -->
+      <!-- die Komponente löscht nicht selbst, sie sagt es per emit der Elternseite -->
       <button type="button" @click="emit('delete', device)">Löschen</button>
     </div>
   </div>
@@ -36,12 +36,12 @@
 <script setup>
 import { STATUSES } from '@/constants.js'
 
-// the device to show, passed in by the parent
+// das Gerät, das angezeigt wird (kommt von der Elternseite)
 defineProps({
   device: { type: Object, required: true },
 })
 
-// events for the parent
+// Events, die an die Elternseite geschickt werden
 const emit = defineEmits(['delete', 'change-status'])
 </script>
 

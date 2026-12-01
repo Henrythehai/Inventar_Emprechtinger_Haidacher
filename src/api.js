@@ -1,2 +1,2 @@
-// base URL of the json-server REST API (started with: npm run server)
+// Adresse vom json-server (starten mit: npm run server)
 export const API_URL = 'http://localhost:3000/devices'

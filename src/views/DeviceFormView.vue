@@ -5,7 +5,7 @@
 
     <p v-if="isLoading" class="status">Gerät wird geladen...</p>
 
-    <!-- .prevent stops the browser from reloading the page on submit -->
+    <!-- .prevent: Seite wird beim Absenden nicht neu geladen -->
     <form v-else @submit.prevent="saveDevice">
       <label>
         Name
@@ -54,7 +54,7 @@
       <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
 
       <div class="actions">
-        <!-- :disabled prevents double clicks while saving -->
+        <!-- während dem Speichern gesperrt, damit man nicht doppelt klickt -->
         <button type="submit" :disabled="isSaving">Speichern</button>
         <RouterLink to="/">Abbrechen</RouterLink>
       </div>
@@ -68,13 +68,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { API_URL } from '@/api.js'
 import { CATEGORIES, STATUSES } from '@/constants.js'
 
-const route = useRoute() // read the current URL
-const router = useRouter() // navigate in code
+const route = useRoute() // aktuelle URL auslesen
+const router = useRouter() // zum Wechseln der Seite im Code
 
-// edit mode when the URL contains an id (/devices/3/edit)
+// Bearbeiten, wenn eine id in der URL steht (/devices/3/edit)
 const isEdit = computed(() => route.params.id !== undefined)
 
-// empty form values, used for "new" and to reset the form
+// leeres Formular, für "Neu" und zum Zurücksetzen
 const emptyForm = {
   name: '',
   category: '',
@@ -84,21 +84,21 @@ const emptyForm = {
   purchaseDate: '',
 }
 
-// form data: reactive object (no .value needed), bound with v-model
-// { ...emptyForm } creates a copy, so emptyForm itself never changes
+// Formulardaten: reactive Objekt (kein .value nötig), mit v-model verbunden
+// { ...emptyForm } macht eine Kopie, damit emptyForm gleich bleibt
 const form = reactive({ ...emptyForm })
 
 const isLoading = ref(false)
 const isSaving = ref(false)
 const errorMessage = ref('')
 
-// errors are only shown after the first click on "Speichern"
+// Fehler erst anzeigen, wenn einmal auf "Speichern" geklickt wurde
 const submitted = ref(false)
 
-// today as "YYYY-MM-DD", same format as the date input
+// heutiges Datum als "YYYY-MM-DD", gleiches Format wie das Datumsfeld
 const today = new Date().toISOString().slice(0, 10)
 
-// computed: validation rules, recalculated on every input
+// computed: prüft die Eingaben, wird bei jeder Eingabe neu berechnet
 const errors = computed(() => {
   const result = {}
 
@@ -123,10 +123,10 @@ const errors = computed(() => {
   return result
 })
 
-// valid when there is no error message
+// gültig, wenn es keine Fehlermeldung gibt
 const isValid = computed(() => Object.keys(errors.value).length === 0)
 
-// GET one device by id and copy its values into the form
+// GET: ein Gerät laden und die Werte ins Formular schreiben
 const loadDevice = async () => {
   try {
     isLoading.value = true
@@ -139,9 +139,9 @@ const loadDevice = async () => {
     }
 
     const device = await response.json()
-    // take everything except the id (the id stays in the URL)
+    // alles außer der id nehmen (die id steht ja in der URL)
     const { id, ...fields } = device
-    // Object.assign copies all fields into the reactive form
+    // Object.assign kopiert alle Felder ins Formular
     Object.assign(form, fields)
   } catch (error) {
     console.error('Fehler beim Laden:', error)
@@ -151,11 +151,11 @@ const loadDevice = async () => {
   }
 }
 
-// POST (new device) or PUT (edit device)
+// POST (neues Gerät) oder PUT (Gerät bearbeiten)
 const saveDevice = async () => {
   submitted.value = true
 
-  // stop here if the form is not valid
+  // abbrechen, wenn das Formular Fehler hat
   if (!isValid.value) {
     return
   }
@@ -164,7 +164,7 @@ const saveDevice = async () => {
     isSaving.value = true
     errorMessage.value = ''
 
-    // edit: PUT /devices/:id   new: POST /devices
+    // Bearbeiten: PUT /devices/:id   Neu: POST /devices
     const url = isEdit.value ? `${API_URL}/${route.params.id}` : API_URL
     const method = isEdit.value ? 'PUT' : 'POST'
 
@@ -178,7 +178,7 @@ const saveDevice = async () => {
       throw new Error(`Server-Fehler: ${response.status}`)
     }
 
-    // back to the list, it loads the data again in onMounted
+    // zurück zur Liste, die lädt die Daten in onMounted neu
     router.push('/')
   } catch (error) {
     console.error('Fehler beim Speichern:', error)
@@ -188,9 +188,9 @@ const saveDevice = async () => {
   }
 }
 
-// /devices/new and /devices/:id/edit use the SAME component.
-// When switching between them, Vue reuses it (onMounted does not run again),
-// so we watch the id in the URL and reset/load the form on every change.
+// /devices/new und /devices/:id/edit sind die GLEICHE Komponente.
+// Beim Wechseln verwendet Vue sie weiter (onMounted läuft nicht nochmal),
+// deshalb beobachten wir die id in der URL und setzen das Formular jedes Mal neu.
 watch(
   () => route.params.id,
   () => {
@@ -202,7 +202,7 @@ watch(
       loadDevice()
     }
   },
-  { immediate: true }, // also run once when the page opens
+  { immediate: true }, // auch einmal beim Öffnen der Seite ausführen
 )
 </script>
 

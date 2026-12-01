@@ -5,13 +5,13 @@ import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  // each route maps a URL to a view component
+  // jede Route sagt: bei dieser URL wird diese Seite angezeigt
   routes: [
     { path: '/', component: DevicesView },
     { path: '/devices/new', component: DeviceFormView },
-    // :id is a route parameter, e.g. /devices/3/edit -> id = "3"
+    // :id ist ein Parameter, z. B. /devices/3/edit -> id = "3"
     { path: '/devices/:id/edit', component: DeviceFormView },
-    // catch-all: every other URL shows the 404 page (must be the last route)
+    // alle anderen URLs zeigen die 404-Seite (muss ganz unten stehen)
     { path: '/:pathMatch(.*)*', component: NotFoundView },
   ],
 })

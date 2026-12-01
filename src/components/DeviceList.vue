@@ -13,13 +13,13 @@
 </template>
 
 <script setup>
-// props: data from the parent component (read-only in the child!)
+// props: Daten von der Elternseite (hier nur lesen, nicht ändern!)
 defineProps({
   devices: { type: Array, required: true },
   selectedId: { type: String, default: null },
 })
 
-// emits: events the child sends up to the parent
+// emits: Events, die an die Elternseite geschickt werden
 const emit = defineEmits(['select'])
 </script>
 
