@@ -70,6 +70,12 @@
 - Gesamttest aller Funktionen, Produktions-Build (`npm run build`) erfolgreich.
 - Maturastoff-Übersicht ergänzt.
 
+### Umbau – SQLite statt json-server
+- json-server und `db.json` entfernt, eigenes Backend in `server/server.js` (Express + SQLite über `node:sqlite`).
+- Gleiche REST-Endpunkte wie vorher (`/devices`, Port 3000), darum bleibt das Frontend gleich.
+- Tabelle `devices` wird beim Start angelegt und mit 6 Beispielgeräten gefüllt; die Datenbank-Datei wird nicht committed.
+- Konzepte: SQL (CREATE TABLE, SELECT, INSERT, UPDATE, DELETE), Prepared Statements mit `?`, Express-Routen, CORS.
+
 ## Maturastoff-Übersicht
 
 Wo welcher Maturastoff im Projekt steht (Dateien unter `src/`).

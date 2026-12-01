@@ -101,7 +101,7 @@ const fetchDevices = async () => {
     devices.value = await response.json()
   } catch (error) {
     console.error('Fehler beim Laden:', error)
-    errorMessage.value = 'Die Geräte konnten nicht geladen werden. Läuft der json-server?'
+    errorMessage.value = 'Die Geräte konnten nicht geladen werden. Läuft der Server?'
   } finally {
     // läuft immer, egal ob Erfolg oder Fehler
     isLoading.value = false

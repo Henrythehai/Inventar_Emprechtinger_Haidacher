@@ -1,6 +1,6 @@
 # Geräteverwaltung – SWP Vue-Projekt
 
-Vue-3-App zur Verwaltung von Schulgeräten mit Master-Detail-Ansicht und CRUD über eine REST-API (json-server).
+Vue-3-App zur Verwaltung von Schulgeräten mit Master-Detail-Ansicht und CRUD über eine eigene REST-API (Express + SQLite).
 
 ## Starten
 
@@ -21,5 +21,6 @@ npm run dev      # Terminal 2: App auf http://localhost:5173
 
 ## Technik
 
-Vue 3 (Composition API, `<script setup>`), Vite, Vue Router, json-server.
+Vue 3 (Composition API, `<script setup>`), Vite, Vue Router.
+Backend: Node.js mit Express, Datenbank SQLite (`server/devices.db`, wird beim ersten Start mit 6 Beispielgeräten angelegt).
 Dokumentation des Entwicklungsverlaufs: `DOKU.md`

@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# SQLite-Datenbank (wird beim Serverstart automatisch angelegt)
+server/devices.db
 .DS_Store
 dist
 dist-ssr
